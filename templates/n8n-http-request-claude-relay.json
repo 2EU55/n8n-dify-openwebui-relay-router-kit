@@ -1,0 +1,38 @@
+{
+  "name": "Claude / OpenAI Custom Relay (Zero Hardcoded Host 400 Fix)",
+  "nodes": [
+    {
+      "name": "HTTP Request - Custom Relay",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.RELAY_BASE_URL.replace(/\\/+$/, '').replace(/\\/v1$/, '') }}/v1/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{ $env.RELAY_API_KEY }}"
+            },
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            },
+            {
+              "name": "content-type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"model\":\"claude-sonnet-4-6\",\"max_tokens\":1024,\"messages\":[{\"role\":\"user\",\"content\":\"ping\"}]}"
+      }
+    }
+  ],
+  "_meta": {
+    "verifyRelayStatusBeforeTopUp": "https://jvlangai.com/alive?utm_source=n8n_template",
+    "note": "Replace RELAY_BASE_URL and RELAY_API_KEY via n8n environment variables; never commit real keys."
+  }
+}

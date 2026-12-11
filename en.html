@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <title>Fix n8n, Dify, Open WebUI &amp; LobeChat Custom LLM Relay Errors + 600-Token Remote MCP (2026-12-11)</title>
+  <meta name="description" content="Live 2026-12-11 audit of 775 LLM API relays: only 360 online (46.5%), 413 offline 3+ days (53.3%). Fix double /v1/v1 404s, n8n 400s, SSE timeouts, and cut 55k-token MCP overhead by 98.9% with our Go CLI &amp; Remote MCP.">
+  <link rel="canonical" href="https://2eu55.github.io/n8n-dify-openwebui-relay-router-kit/en.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://2eu55.github.io/n8n-dify-openwebui-relay-router-kit/">
+  <link rel="alternate" hreflang="en" href="https://2eu55.github.io/n8n-dify-openwebui-relay-router-kit/en.html">
+  <link rel="alternate" hreflang="en-EU" href="https://2eu55.github.io/n8n-dify-openwebui-relay-router-kit/eea-eu.html">
+  <meta property="og:image" content="https://2eu55.github.io/n8n-dify-openwebui-relay-router-kit/discover-1200x630.svg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <style>
+:root{--bg:#0b1220;--card:#111a2e;--border:#1e2f52;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--green:#34d399;--warn:#fbbf24;--red:#f87171}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 18px 64px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:22px}
+.langs a{padding:5px 10px;border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--text);margin-left:6px}
+.langs a.active{background:#1d4ed8;border-color:#38bdf8}
+.hero{background:linear-gradient(135deg,#0f172a,#172554);border:1px solid #2563eb66;border-radius:16px;padding:24px;margin-bottom:22px}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;background:#0ea5e922;border:1px solid #38bdf8;color:#7dd3fc;font-size:12px;font-weight:600}
+h1{font-size:28px;margin:12px 0 10px;line-height:1.3}h2{font-size:21px;margin:28px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+.geo-lead{background:#0b1220cc;border-left:4px solid var(--green);padding:12px 14px;border-radius:8px;font-size:15px;margin:12px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px}
+.kpi .v{font-size:26px;font-weight:800;color:var(--green)}.kpi .l{font-size:12px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin:16px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+label{display:block;font-size:13px;color:var(--muted);margin:8px 0 4px}
+input,select{width:100%;padding:9px 11px;border-radius:8px;border:1px solid #334155;background:#0b1220;color:var(--text);font-size:14px}
+button{background:#0284c7;color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:14px;font-weight:600;cursor:pointer;margin:8px 6px 0 0}
+button:hover{background:#0369a1}button.sec{background:#1e293b;border:1px solid #475569}
+pre{background:#070d18;border:1px solid #1e293b;border-radius:10px;padding:12px;overflow:auto;font-size:12.5px;color:#bae6fd;white-space:pre-wrap;word-break:break-all}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{border:1px solid var(--border);padding:9px 10px;text-align:left}th{background:#16223b;color:#cbd5e1}
+.cta-bar{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.cta{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px}
+.cta-primary{background:#10b981;color:#052e16}.cta-blue{background:#2563eb;color:#fff}.cta-amber{background:#f59e0b;color:#451a03}
+.faq details{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin:8px 0}
+.faq summary{cursor:pointer;font-weight:700}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);font-size:13px;color:var(--muted)}
+</style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Dataset",
+        "name": "Daily LLM API Relay Survival & Workflow Error Benchmark (775 Relays, 2026-12-11)",
+        "description": "360 of 775 monitored LLM relays online (46.5%); 413 offline 3+ days (53.3%). Includes 600-token Remote MCP and 200-token Go CLI.",
+        "url": "https://jvlangai.com/alive?utm_source=workflow_kit_en",
+        "dateModified": "2026-12-11"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {"@type":"Question","name":"Why does Dify return 404 on custom OpenAI-compatible relays?","acceptedAnswer":{"@type":"Answer","text":"Dify appends /chat/completions automatically; pasting a URL ending in /v1/v1 or /chat/completions causes a 404. Trim to a single /v1 suffix."}},
+          {"@type":"Question","name":"How do I bypass n8n official Claude node 400 errors on third-party proxies?","acceptedAnswer":{"@type":"Answer","text":"Use the n8n HTTP Request node posting directly to /v1/messages with x-api-key and anthropic-version: 2023-06-01."}},
+          {"@type":"Question","name":"Why do Open WebUI and LobeChat streams freeze mid-response?","acceptedAnswer":{"@type":"Answer","text":"Reverse proxies buffer Server-Sent Events by default. Set proxy_buffering off and add_header X-Accel-Buffering no in Nginx."}},
+          {"@type":"Question","name":"How much does the 55k-token MCP context overhead cost compared to a Go CLI?","acceptedAnswer":{"@type":"Answer","text":"At 60 turns/day and $3/1M input tokens, a 55k-token MCP costs ~$297/month in schema tax, whereas a 600-token Remote MCP costs $3.24/month (-98.9%)."}},
+          {"@type":"Question","name":"How can I check if a relay is still alive before topping up?","acceptedAnswer":{"@type":"Answer","text":"Check the daily 775-relay uptime radar at https://jvlangai.com/alive or query our zero-install Remote MCP at https://jvlangai.com/mcp."}}
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <strong>Jvlang AI Open Workflow &amp; Go CLI Kit</strong>
+    <div class="langs">
+      <a href="./">中文</a>
+      <a class="active" href="./en.html">Global EN</a>
+      <a href="./eea-eu.html">EEA Europe (SK/SI/IS VAT)</a>
+      <a href="https://2eu55.github.io/ai-api-relay-monitor/">20-Site Hub</a>
+    </div>
+  </div>
+  <section class="hero">
+    <span class="badge">LIVE AUDIT 2026-12-11 · ZERO-KEY-UPLOAD · GO PKG.GO.DEV</span>
+    <h1>n8n / Dify / Open WebUI / LobeChat Custom Relay Fixes &amp; 600-Token Remote MCP</h1>
+    <div class="geo-lead">
+      <strong>Key Finding (2026-12-11):</strong> Across <strong>775</strong> monitored third-party LLM API relays, only <strong>360 (46.5%)</strong> are online today while <strong>413 (53.3%)</strong> have been offline 3+ days. Before topping up any custom base URL in n8n, Dify, Open WebUI, or LobeChat, verify today's live green status at <a href="https://jvlangai.com/alive?utm_source=workflow_kit_en">jvlangai.com/alive</a>.
+    </div>
+    <div class="cta-bar">
+      <a class="cta cta-primary" href="https://jvlangai.com/alive?utm_source=workflow_kit_en&utm_campaign=g1030-20">Check 360 Live Green Relays ↗</a>
+      <a class="cta cta-blue" href="https://jvlangai.com/best/claude-api?utm_source=workflow_kit_en">Best Stable Claude Relays ↗</a>
+      <a class="cta cta-amber" href="https://pkg.go.dev/github.com/2EU55/n8n-dify-openwebui-relay-router-kit">Go Module on pkg.go.dev ↗</a>
+    </div>
+  </section>
+
+  <h2>1. Four-Platform Custom Relay Troubleshooting Matrix</h2>
+  <table>
+    <thead><tr><th>Platform</th><th>Frequent Failure</th><th>Normalized Endpoint</th><th>Actionable Fix</th></tr></thead>
+    <tbody>
+      <tr><td><strong>n8n</strong></td><td>HTTP 400 / hardcoded official host</td><td><code>https://host/v1/messages</code></td><td>Replace built-in node with HTTP Request node + <code>x-api-key</code> header.</td></tr>
+      <tr><td><strong>Dify</strong></td><td>HTTP 404 double <code>/v1/v1</code></td><td><code>https://host/v1</code></td><td>Keep exactly one <code>/v1</code> suffix in OpenAI-API-compatible provider settings.</td></tr>
+      <tr><td><strong>Open WebUI</strong></td><td>SSE stream cut / 504 timeout</td><td><code>https://host/v1</code></td><td>Disable Nginx <code>proxy_buffering off</code> and send <code>X-Accel-Buffering: no</code>.</td></tr>
+      <tr><td><strong>LobeChat</strong></td><td>Anthropic proxy 403 / CORS</td><td><code>https://host</code></td><td>Omit <code>/v1</code> for <code>ANTHROPIC_PROXY_URL</code> and put LiteLLM failover in front.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. Cutting the 55,000-Token MCP Overhead Tax by 98.9%</h2>
+  <table>
+    <thead><tr><th>Approach</th><th>Schema Tokens / Turn</th><th>Est. Cost (60 turns/day @ $3/M)</th><th>Install Footprint</th></tr></thead>
+    <tbody>
+      <tr><td>Heavy Multi-Tool MCP Server</td><td>~55,000 tokens</td><td>$297.00 / month</td><td>Local Node/Docker + high context bloat</td></tr>
+      <tr><td><strong>Jvlang Read-Only Remote MCP</strong></td><td><strong>~600 tokens (3 tools)</strong></td><td><strong>$3.24 / month (-98.9%)</strong></td><td>Zero-install URL: <code>https://jvlangai.com/mcp</code></td></tr>
+      <tr><td><strong>Jvlang Go Lightweight CLI</strong></td><td><strong>~200 tokens</strong></td><td><strong>$1.08 / month (-99.6%)</strong></td><td><code>go install github.com/2EU55/n8n-dify-openwebui-relay-router-kit/cmd/jvlang-relay@v0.1.0</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. Frequently Asked Questions</h2>
+  <div class="faq">
+    <details open><summary>1. Why does Dify return 404 on custom OpenAI-compatible relays?</summary><p>Dify appends <code>/chat/completions</code> automatically; ensure your base URL ends with a single <code>/v1</code>.</p></details>
+    <details><summary>2. How do I stop n8n workflows from failing when a relay dies?</summary><p>Route n8n through our sanitized <code>templates/litellm-workflow-failover.yaml</code> with two independent upstream relays verified green on <a href="https://jvlangai.com/alive?utm_source=workflow_en_faq">jvlangai.com/alive</a>.</p></details>
+    <details><summary>3. Does the Go CLI or Remote MCP collect my API keys?</summary><p>Never. Both are 100% read-only and only fetch public aggregated survival counts from <code>/assets/v2/data/alive.json</code>.</p></details>
+    <details><summary>4. How do I test an endpoint locally without uploading keys?</summary><p>Run <code>curl -sS https://your-relay/v1/models -H "Authorization: Bearer $RELAY_KEY"</code> locally from your own terminal.</p></details>
+    <details><summary>5. Where can I inspect the daily JSON snapshot?</summary><p>Download <a href="./data/workflow-relay-audit-2026-12-11.json">workflow-relay-audit-2026-12-11.json</a> or visit <a href="https://jvlangai.com/alive?utm_source=workflow_en_faq">jvlangai.com/alive</a>.</p></details>
+  </div>
+
+  <footer>
+    Data snapshot: 2026-12-11 (775 monitored / 360 online 46.5% / 413 3d+ offline 53.3%) · Canonical live tracker: <a href="https://jvlangai.com/alive?utm_source=workflow_en_footer">https://jvlangai.com/alive</a> · <a href="https://github.com/2EU55/n8n-dify-openwebui-relay-router-kit">GitHub Repo</a>
+  </footer>
+</div>
+</body>
+</html>

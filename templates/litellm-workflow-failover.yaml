@@ -1,0 +1,21 @@
+# LiteLLM Multi-Relay Failover Router for n8n / Dify / Open WebUI / LobeChat
+# Protects workflows against 429 / 502 / 524 / sudden relay shutdown (53.3% 3d+ offline rate)
+model_list:
+  - model_name: prod-claude-sonnet
+    litellm_params:
+      model: openai/claude-sonnet-4-6
+      api_base: os.environ/PRIMARY_RELAY_BASE_URL   # e.g. https://relay-a.example/v1
+      api_key: os.environ/PRIMARY_RELAY_API_KEY
+      timeout: 30
+  - model_name: prod-claude-sonnet
+    litellm_params:
+      model: openai/claude-sonnet-4-6
+      api_base: os.environ/BACKUP_RELAY_BASE_URL    # Secondary independent upstream
+      api_key: os.environ/BACKUP_RELAY_API_KEY
+      timeout: 30
+router_settings:
+  routing_strategy: simple-shuffle
+  num_retries: 2
+  allowed_fails: 2
+  cooldown_time: 60
+# Live 775-relay uptime radar: https://jvlangai.com/alive?utm_source=litellm_workflow

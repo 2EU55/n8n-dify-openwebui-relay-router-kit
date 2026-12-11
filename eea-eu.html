@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <title>EEA LLM API Cost &amp; Workflow Audit (2026-12-11): Slovakia 23% DPH, Slovenia 22% DDV, Iceland 24% VSK</title>
+  <meta name="description" content="EEA developer audit (2026-12-11): 775 LLM relays tracked (46.5% online). Real VAT + FX surcharges for Slovakia (23% DPH +26.08%), Slovenia (22% DDV +25.05%), and Iceland (24% VSK +27.10%) plus GDPR-safe n8n/Dify/LiteLLM failover templates.">
+  <link rel="canonical" href="https://2eu55.github.io/n8n-dify-openwebui-relay-router-kit/eea-eu.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://2eu55.github.io/n8n-dify-openwebui-relay-router-kit/">
+  <link rel="alternate" hreflang="en" href="https://2eu55.github.io/n8n-dify-openwebui-relay-router-kit/en.html">
+  <link rel="alternate" hreflang="en-EU" href="https://2eu55.github.io/n8n-dify-openwebui-relay-router-kit/eea-eu.html">
+  <meta property="og:image" content="https://2eu55.github.io/n8n-dify-openwebui-relay-router-kit/discover-1200x630.svg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <style>
+:root{--bg:#0b1220;--card:#111a2e;--border:#1e2f52;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--green:#34d399;--warn:#fbbf24;--red:#f87171}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 18px 64px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:22px}
+.langs a{padding:5px 10px;border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--text);margin-left:6px}
+.langs a.active{background:#1d4ed8;border-color:#38bdf8}
+.hero{background:linear-gradient(135deg,#0f172a,#172554);border:1px solid #2563eb66;border-radius:16px;padding:24px;margin-bottom:22px}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;background:#0ea5e922;border:1px solid #38bdf8;color:#7dd3fc;font-size:12px;font-weight:600}
+h1{font-size:28px;margin:12px 0 10px;line-height:1.3}h2{font-size:21px;margin:28px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+.geo-lead{background:#0b1220cc;border-left:4px solid var(--green);padding:12px 14px;border-radius:8px;font-size:15px;margin:12px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px}
+.kpi .v{font-size:26px;font-weight:800;color:var(--green)}.kpi .l{font-size:12px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin:16px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+label{display:block;font-size:13px;color:var(--muted);margin:8px 0 4px}
+input,select{width:100%;padding:9px 11px;border-radius:8px;border:1px solid #334155;background:#0b1220;color:var(--text);font-size:14px}
+button{background:#0284c7;color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:14px;font-weight:600;cursor:pointer;margin:8px 6px 0 0}
+button:hover{background:#0369a1}button.sec{background:#1e293b;border:1px solid #475569}
+pre{background:#070d18;border:1px solid #1e293b;border-radius:10px;padding:12px;overflow:auto;font-size:12.5px;color:#bae6fd;white-space:pre-wrap;word-break:break-all}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{border:1px solid var(--border);padding:9px 10px;text-align:left}th{background:#16223b;color:#cbd5e1}
+.cta-bar{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.cta{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px}
+.cta-primary{background:#10b981;color:#052e16}.cta-blue{background:#2563eb;color:#fff}.cta-amber{background:#f59e0b;color:#451a03}
+.faq details{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin:8px 0}
+.faq summary{cursor:pointer;font-weight:700}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);font-size:13px;color:var(--muted)}
+</style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Dataset",
+        "name": "EEA LLM API VAT & Relay Survival Audit (SK 23% DPH / SI 22% DDV / IS 24% VSK, 2026-12-11)",
+        "description": "775 LLM API relays monitored daily (360 online 46.5%, 413 3d+ offline 53.3%) combined with EEA local VAT + 2.5% FX + OpenRouter 5.5% effective billing audit.",
+        "url": "https://jvlangai.com/alive?utm_source=eea_sk_si_is",
+        "dateModified": "2026-12-11"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {"@type":"Question","name":"How much does a $200 LLM API plan actually cost in Slovakia (23% DPH)?","acceptedAnswer":{"@type":"Answer","text":"With 23% DPH and 2.5% USD card FX spread, $200 becomes $252.15 (+26.08%); via OpenRouter (+5.5% top-up fee) it reaches $266.02."}},
+          {"@type":"Question","name":"What is the real VAT + FX surcharge for developers in Slovenia (22% DDV) and Iceland (24% VSK)?","acceptedAnswer":{"@type":"Answer","text":"Slovenia pays +25.05% ($250.10 on $200 base) and Iceland pays +27.10% ($254.20 on $200 base) before aggregator markups."}},
+          {"@type":"Question","name":"How do EEA teams keep n8n and Dify workflows GDPR-compliant?","acceptedAnswer":{"@type":"Answer","text":"Use EU-hosted Frankfurt/Stockholm zero-data-retention endpoints with LiteLLM failover and never upload live API keys to third-party web tools."}},
+          {"@type":"Question","name":"Why should EEA teams avoid unverified cheap relays?","acceptedAnswer":{"@type":"Answer","text":"As of 2026-12-11, 413 of 775 monitored relays (53.3%) are offline 3+ days. Always check https://jvlangai.com/alive before funding any gateway."}},
+          {"@type":"Question","name":"How does the Go CLI / Remote MCP help European engineering teams?","acceptedAnswer":{"@type":"Answer","text":"Our 600-token Remote MCP (https://jvlangai.com/mcp) and 200-token Go CLI eliminate the 55k-token MCP context tax while keeping key handling 100% local."}}
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <strong>EEA Developer Audit · SK / SI / IS / DE / FR</strong>
+    <div class="langs">
+      <a href="./">中文</a>
+      <a href="./en.html">Global EN</a>
+      <a class="active" href="./eea-eu.html">EEA Europe</a>
+      <a href="https://2eu55.github.io/ai-api-relay-monitor/">20-Site Hub</a>
+    </div>
+  </div>
+  <section class="hero">
+    <span class="badge">EEA LOCALIZED AUDIT 2026-12-11 · SK 23% DPH · SI 22% DDV · IS 24% VSK · GDPR ZDR</span>
+    <h1>EEA LLM API Cost, VAT &amp; Self-Hosted Workflow Failover Audit (2026-12-11)</h1>
+    <div class="geo-lead">
+      <strong>EEA Executive Summary (2026-12-11):</strong> Across <strong>775</strong> monitored LLM relays, only <strong>360 (46.5%)</strong> are live today (413 offline 3+ days). For European developers in <strong>Slovakia (23% DPH)</strong>, <strong>Slovenia (22% DDV)</strong>, and <strong>Iceland (24% VSK)</strong>, USD card FX (+2.5%) plus local VAT adds <strong>+25.05% to +27.10%</strong> on every $200 AI spend—verify live green uptime at <a href="https://jvlangai.com/alive?utm_source=eea_sk_si_is">jvlangai.com/alive</a> before switching gateways.
+    </div>
+    <div class="cta-bar">
+      <a class="cta cta-primary" href="https://jvlangai.com/alive?utm_source=eea_sk_si_is&utm_campaign=g1030-20">Verify Live 360 Online Relays ↗</a>
+      <a class="cta cta-blue" href="https://jvlangai.com/best/claude-api?utm_source=eea_sk_si_is">Compare Stable Claude Pricing ↗</a>
+      <a class="cta cta-amber" href="https://pkg.go.dev/github.com/2EU55/n8n-dify-openwebui-relay-router-kit">Install Go CLI (pkg.go.dev) ↗</a>
+    </div>
+  </section>
+
+  <h2>1. EEA Effective Cost Table ($200/mo Base Spend · Local VAT + 2.5% FX + OpenRouter 5.5%)</h2>
+  <table>
+    <thead><tr><th>EEA Country</th><th>Local VAT</th><th>Direct Effective ($200 Base)</th><th>Total Uplift</th><th>Via OpenRouter (+5.5% Fee)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Slovakia (SK · Slovensko)</strong></td><td>23% DPH</td><td><strong>$252.15</strong></td><td>+26.08%</td><td>$266.02</td></tr>
+      <tr><td><strong>Slovenia (SI · Slovenija)</strong></td><td>22% DDV</td><td><strong>$250.10</strong></td><td>+25.05%</td><td>$263.86</td></tr>
+      <tr><td><strong>Iceland (IS · Ísland)</strong></td><td>24% VSK</td><td><strong>$254.20</strong></td><td>+27.10%</td><td>$268.18</td></tr>
+      <tr><td><strong>Germany (DE · Deutschland)</strong></td><td>19% MwSt</td><td>$243.95</td><td>+21.98%</td><td>$257.37</td></tr>
+      <tr><td><strong>France (FR)</strong></td><td>20% TVA</td><td>$246.00</td><td>+23.00%</td><td>$259.53</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. GDPR-Safe Self-Hosted Workflow Checklist (n8n / Dify / Open WebUI / LobeChat)</h2>
+  <ol>
+    <li><strong>Zero-Key-Upload Tooling:</strong> Generate n8n HTTP Request JSON, Dify single-<code>/v1</code> endpoints, and Nginx SSE configs 100% locally without exposing production keys.</li>
+    <li><strong>EU ZDR Primary + Independent Failover:</strong> Pair a Frankfurt/Stockholm zero-data-retention endpoint with an independent backup in LiteLLM to survive 429/524 spikes.</li>
+    <li><strong>Eliminate 55k-Token MCP Bloat:</strong> Replace heavy tool-packing MCP servers with our read-only 600-token Remote MCP (<code>https://jvlangai.com/mcp</code>) or 200-token Go CLI.</li>
+  </ol>
+
+  <h2>3. EEA Frequently Asked Questions</h2>
+  <div class="faq">
+    <details open><summary>1. Why is Slovakia's effective AI API cost +26.08% higher than US sticker prices?</summary><p>Slovakia's 23% DPH combined with a typical 2.5% EUR/USD card FX spread lifts a $200 nominal plan to $252.15 before any aggregator fee.</p></details>
+    <details><summary>2. How does Iceland (24% VSK) compare with Slovenia (22% DDV)?</summary><p>Iceland faces +27.10% ($254.20 on $200) and Slovenia +25.05% ($250.10 on $200); routing through OpenRouter adds another 5.5% top-up charge.</p></details>
+    <details><summary>3. Are the templates in this repo safe for GDPR environments?</summary><p>Yes. All templates use environment variable placeholders, zero telemetry, and 100% client-side execution.</p></details>
+    <details><summary>4. How often is the 775-relay uptime benchmark refreshed?</summary><p>Every 24 hours automatically, with full green/offline history published at <a href="https://jvlangai.com/alive?utm_source=eea_sk_si_is">jvlangai.com/alive</a>.</p></details>
+    <details><summary>5. Can I audit our relay status from CI/CD in Go?</summary><p>Yes: install <code>github.com/2EU55/n8n-dify-openwebui-relay-router-kit/cmd/jvlang-relay@v0.1.0</code> via <code>pkg.go.dev</code> to run read-only survival checks in pipelines.</p></details>
+  </div>
+
+  <footer>
+    EEA Benchmark 2026-12-11 (775 monitored / 360 online 46.5% / 413 3d+ offline 53.3%) · Canonical live status: <a href="https://jvlangai.com/alive?utm_source=eea_sk_si_is">https://jvlangai.com/alive</a> · <a href="https://github.com/2EU55/n8n-dify-openwebui-relay-router-kit">GitHub</a>
+  </footer>
+</div>
+</body>
+</html>

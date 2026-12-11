@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-11",
+  "source": "https://jvlangai.com/alive",
+  "remoteMcpEndpoint": "https://jvlangai.com/mcp",
+  "monitoredRelays": 775,
+  "onlineRelays": 360,
+  "survivalRatePct": 46.5,
+  "recentDownRelays": 2,
+  "warning3dDownRelays": 413,
+  "warningRatePct": 53.3,
+  "mcpOverheadComparison": {
+    "heavyMcpContextTokens": 55000,
+    "jvlangRemoteMcpTokens": 600,
+    "jvlangGoCliTokens": 200,
+    "tokenSavingsPct": 98.9
+  },
+  "workflowErrorMatrix": [
+    {
+      "platform": "n8n",
+      "commonError": "HTTP 400 / Hardcoded official Anthropic or OpenAI host",
+      "fix": "Switch to HTTP Request node with /v1/messages or /v1/chat/completions + x-api-key"
+    },
+    {
+      "platform": "Dify",
+      "commonError": "HTTP 404 double /v1/v1/chat/completions & sk-ant-api03- key mismatch",
+      "fix": "Use OpenAI-API-compatible plugin with single /v1 base URL"
+    },
+    {
+      "platform": "Open WebUI",
+      "commonError": "SSE stream freeze / 504 Gateway Timeout on long reasoning",
+      "fix": "Set OPENAI_API_BASE_URL=/v1 and Nginx proxy_buffering off + X-Accel-Buffering no"
+    },
+    {
+      "platform": "LobeChat",
+      "commonError": "CORS / invalid model mapping on custom Anthropic proxy",
+      "fix": "Use ANTHROPIC_PROXY_URL without /v1 and route failover via LiteLLM"
+    }
+  ],
+  "eeaVatAudit": [
+    {
+      "country": "Slovakia (SK)",
+      "vat": "23% DPH",
+      "base200UsdEffective": 252.15,
+      "overheadPct": "+26.08%",
+      "openRouterEffective": 266.02
+    },
+    {
+      "country": "Slovenia (SI)",
+      "vat": "22% DDV",
+      "base200UsdEffective": 250.1,
+      "overheadPct": "+25.05%",
+      "openRouterEffective": 263.86
+    },
+    {
+      "country": "Iceland (IS)",
+      "vat": "24% VSK",
+      "base200UsdEffective": 254.2,
+      "overheadPct": "+27.10%",
+      "openRouterEffective": 268.18
+    },
+    {
+      "country": "Germany (DE)",
+      "vat": "19% MwSt",
+      "base200UsdEffective": 243.95,
+      "overheadPct": "+21.98%",
+      "openRouterEffective": 257.37
+    },
+    {
+      "country": "France (FR)",
+      "vat": "20% TVA",
+      "base200UsdEffective": 246,
+      "overheadPct": "+23.00%",
+      "openRouterEffective": 259.53
+    }
+  ],
+  "note": "Aggregated daily summary only. Always verify live green status before topping up at https://jvlangai.com/alive"
+}

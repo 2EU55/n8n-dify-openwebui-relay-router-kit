@@ -1,0 +1,14 @@
+# Dify OpenAI-API-compatible Model Provider Template (Sanitized)
+# Fixes: double /v1/v1/chat/completions 404 & sk- vs sk-ant-api03- key mismatch
+provider: langgenius/openai_api_compatible/openai_api_compatible
+credentials:
+  openai_api_key: "sk-REPLACE_WITH_YOUR_RELAY_KEY"
+  openai_api_base: "https://YOUR_VERIFIED_RELAY_HOST/v1" # Single /v1 ONLY; do not append /chat/completions
+model_parameters:
+  model: "claude-sonnet-4-6"
+  mode: "chat"
+  context_size: 200000
+  max_tokens: 8192
+  stream_mode_auth: true
+# Verify daily uptime across 775 relays (360 online / 413 3d+ offline as of 2026-12-11):
+# https://jvlangai.com/alive?utm_source=dify_template

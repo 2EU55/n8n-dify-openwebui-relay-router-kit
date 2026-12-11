@@ -1,0 +1,42 @@
+# n8n / Dify / Open WebUI / LobeChat LLM Relay Router Kit & Go CLI
+
+[![Go Reference](https://pkg.go.dev/badge/github.com/2EU55/n8n-dify-openwebui-relay-router-kit.svg)](https://pkg.go.dev/github.com/2EU55/n8n-dify-openwebui-relay-router-kit)
+[![Live Uptime Radar](https://img.shields.io/badge/Live%20Relays-360%20%2F%20775%20(46.5%25)-10b981)](https://jvlangai.com/alive?utm_source=github_workflow_kit)
+[![Remote MCP](https://img.shields.io/badge/Remote%20MCP-~600%20tokens-38bdf8)](https://jvlangai.com/mcp)
+
+> **Live Audit (2026-12-11)**: Out of **775** monitored third-party LLM API relays, only **360 (46.5%)** are online today and **413 (53.3%)** have been offline for 3+ consecutive days. Before topping up any custom relay in n8n, Dify, Open WebUI, or LobeChat, verify today's green status at **[https://jvlangai.com/alive](https://jvlangai.com/alive?utm_source=github_workflow_kit)**.
+
+## Interactive Web Tools (100% Local · Zero Key Upload)
+- **中文主版（4 平台排错器 + MCP 税算账 + 1200×630 分享卡）**: https://2eu55.github.io/n8n-dify-openwebui-relay-router-kit/
+- **Global English Version**: https://2eu55.github.io/n8n-dify-openwebui-relay-router-kit/en.html
+- **EEA Europe Localized Audit (Slovakia 23% DPH / Slovenia 22% DDV / Iceland 24% VSK)**: https://2eu55.github.io/n8n-dify-openwebui-relay-router-kit/eea-eu.html
+- **JSON Daily Snapshot**: https://2eu55.github.io/n8n-dify-openwebui-relay-router-kit/data/workflow-relay-audit-2026-12-11.json
+
+## Zero-Dependency Go CLI (~200 Tokens vs 55,000-Token Heavy MCP)
+```bash
+go install github.com/2EU55/n8n-dify-openwebui-relay-router-kit/cmd/jvlang-relay@v0.1.0
+jvlang-relay summary
+jvlang-relay fix-url dify https://relay.example.com/v1/v1/
+jvlang-relay check 128api
+```
+
+## Zero-Dependency Node 18+ Offline Audit CLI
+```bash
+node scripts/workflow-relay-audit.mjs summary
+node scripts/workflow-relay-audit.mjs fix-url n8n-claude https://relay.example.com/v1/v1/
+node scripts/workflow-relay-audit.mjs vat SK 200
+node scripts/workflow-relay-audit.mjs mcp-tax 60 3.0
+```
+
+## Included Sanitized Templates
+- `templates/n8n-http-request-claude-relay.json` — Bypass n8n built-in node 400 / hardcoded host errors
+- `templates/dify-openai-compatible-relay.yaml` — Fix double `/v1/v1` 404 & `sk-` key mismatch
+- `templates/openwebui-lobechat-docker.env` — Docker env for Open WebUI & LobeChat
+- `templates/nginx-sse-no-buffer.conf` — Fix SSE streaming cutoff & 504 timeouts
+- `templates/litellm-workflow-failover.yaml` — Dual-relay automatic failover on 429/502/524
+
+## Live Verification & Resources
+- Live 775-Relay Uptime Radar: [https://jvlangai.com/alive](https://jvlangai.com/alive?utm_source=github_workflow_kit)
+- Zero-Install Read-Only Remote MCP (~600 tokens): `https://jvlangai.com/mcp`
+- Best Stable Claude API Relays: [https://jvlangai.com/best/claude-api](https://jvlangai.com/best/claude-api?utm_source=github_workflow_kit)
+- Official Turnkey Accounts & Direct Top-Up: [https://jvlangai.com/gpt-recharge](https://jvlangai.com/gpt-recharge?utm_source=github_workflow_kit)
