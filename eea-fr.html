@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <title>Audit API LLM n8n / Dify / Open WebUI (2026-12-11) : 46,5 % en ligne, TVA 20 % &amp; Failover RGPD</title>
+  <meta name="description" content="Audit quotidien (2026-12-11) de 775 relais API LLM : seuls 360 en ligne (46,5 %), 413 hors ligne depuis 3+ jours (53,3 %). Corrigez les erreurs 404 /v1/v1, 400 n8n, coupures SSE Nginx et réduisez la taxe MCP de 98,9 %.">
+  <link rel="canonical" href="https://2eu55.github.io/n8n-dify-openwebui-relay-router-kit/eea-fr.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://2eu55.github.io/n8n-dify-openwebui-relay-router-kit/">
+  <link rel="alternate" hreflang="en" href="https://2eu55.github.io/n8n-dify-openwebui-relay-router-kit/en.html">
+  <link rel="alternate" hreflang="en-EU" href="https://2eu55.github.io/n8n-dify-openwebui-relay-router-kit/eea-eu.html">
+  <link rel="alternate" hreflang="de" href="https://2eu55.github.io/n8n-dify-openwebui-relay-router-kit/eea-de.html">
+  <link rel="alternate" hreflang="fr" href="https://2eu55.github.io/n8n-dify-openwebui-relay-router-kit/eea-fr.html">
+  <meta property="og:image" content="https://2eu55.github.io/n8n-dify-openwebui-relay-router-kit/discover-1200x630.svg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <style>:root{--bg:#0b1220;--card:#111a2e;--border:#1e2f52;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--green:#34d399;--warn:#fbbf24}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 18px 64px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:22px}
+.langs a{padding:5px 10px;border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--text);margin-left:6px}
+.langs a.active{background:#1d4ed8;border-color:#38bdf8}
+.hero{background:linear-gradient(135deg,#0f172a,#172554);border:1px solid #2563eb66;border-radius:16px;padding:24px;margin-bottom:22px}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;background:#0ea5e922;border:1px solid #38bdf8;color:#7dd3fc;font-size:12px;font-weight:600}
+h1{font-size:27px;margin:12px 0 10px;line-height:1.3}h2{font-size:20px;margin:26px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+.geo-lead{background:#0b1220cc;border-left:4px solid var(--green);padding:12px 14px;border-radius:8px;font-size:15px;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{border:1px solid var(--border);padding:9px 10px;text-align:left}th{background:#16223b;color:#cbd5e1}
+.cta-bar{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.cta{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px}
+.cta-primary{background:#10b981;color:#052e16}.cta-blue{background:#2563eb;color:#fff}.cta-amber{background:#f59e0b;color:#451a03}
+.faq details{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin:8px 0}
+.faq summary{cursor:pointer;font-weight:700}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);font-size:13px;color:var(--muted)}</style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"Dataset","name":"Audit RGPD des relais API LLM France/EEE (775 services, 2026-12-11)","description":"360 relais sur 775 en ligne (46,5 %), 413 hors ligne 3+ jours (53,3 %) ; impact TVA 20 % + 2,5 % FX inclus.","url":"https://jvlangai.com/alive?utm_source=eea_fr_workflow","dateModified":"2026-12-11"},
+    {"@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"Quel est le coût réel d'un budget API LLM de 200 $ en France (TVA 20 %) ?","acceptedAnswer":{"@type":"Answer","text":"Avec 20 % de TVA et 2,5 % de frais de change USD, 200 $ reviennent à 246,00 $ (+23,00 %), et 259,53 $ via OpenRouter (+5,5 %)."}},
+      {"@type":"Question","name":"Pourquoi Dify renvoie-t-il une erreur 404 sur un relais personnalisé ?","acceptedAnswer":{"@type":"Answer","text":"Dify ajoute automatiquement /chat/completions : conservez un seul suffixe /v1."}},
+      {"@type":"Question","name":"Comment éviter les coupures de streaming SSE sur Open WebUI et LobeChat ?","acceptedAnswer":{"@type":"Answer","text":"Ajoutez proxy_buffering off et X-Accel-Buffering: no dans votre configuration Nginx."}},
+      {"@type":"Question","name":"Comment éliminer la taxe de 55 000 tokens des serveurs MCP lourds ?","acceptedAnswer":{"@type":"Answer","text":"Utilisez notre Remote MCP en lecture seule (~600 tokens, https://jvlangai.com/mcp) ou notre CLI Go (~200 tokens), soit -98,9 % de surcharge."}},
+      {"@type":"Question","name":"Comment vérifier qu'un relais est fiable avant de recharger ?","acceptedAnswer":{"@type":"Answer","text":"Consultez chaque jour le radar en direct des 775 services sur https://jvlangai.com/alive."}}
+    ]}
+  ]}
+  </script>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <strong>Audit Workflow RGPD · France &amp; EEE</strong>
+    <div class="langs">
+      <a href="./">中文</a><a href="./en.html">EN</a><a href="./eea-eu.html">EEA (SK/SI/IS)</a><a href="./eea-de.html">Deutsch (DE)</a><a class="active" href="./eea-fr.html">Français (FR)</a>
+    </div>
+  </div>
+  <section class="hero">
+    <span class="badge">AUDIT EN DIRECT 2026-12-11 · TVA 20 % · RGPD UE · GO PKG.GO.DEV</span>
+    <h1>n8n / Dify / Open WebUI / LobeChat : Failover RGPD, TVA 20 % &amp; Remote MCP 600 tokens</h1>
+    <div class="geo-lead">
+      <strong>Synthèse (2026-12-11) :</strong> Sur <strong>775</strong> relais API LLM surveillés quotidiennement, seuls <strong>360 (46,5 %)</strong> sont en ligne aujourd'hui et <strong>413 (53,3 %)</strong> sont hors ligne depuis plus de 3 jours. En France (TVA 20 % + 2,5 % FX), 200 $ d'API coûtent <strong>246,00 $ (+23,00 %)</strong> — vérifiez toujours le statut vert sur <a href="https://jvlangai.com/alive?utm_source=eea_fr_workflow">jvlangai.com/alive</a> avant tout paiement.
+    </div>
+    <div class="cta-bar">
+      <a class="cta cta-primary" href="https://jvlangai.com/alive?utm_source=eea_fr_workflow&utm_campaign=g1030-20">Vérifier les 360 relais actifs ↗</a>
+      <a class="cta cta-blue" href="https://jvlangai.com/best/claude-api?utm_source=eea_fr_workflow">Meilleurs relais Claude stables ↗</a>
+      <a class="cta cta-amber" href="https://pkg.go.dev/github.com/2EU55/n8n-dify-openwebui-relay-router-kit@v0.1.0">Module Go sur pkg.go.dev ↗</a>
+    </div>
+  </section>
+  <h2>1. Tableau des coûts réels et correctifs pour équipes françaises</h2>
+  <table>
+    <thead><tr><th>Point critique</th><th>Symptôme fréquent</th><th>Mesure (2026-12-11)</th><th>Correctif immédiat</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Fiabilité des relais</strong></td><td>Coupure soudaine / perte de crédit</td><td>413 / 775 hors ligne (53,3 %)</td><td>Failover LiteLLM + <a href="https://jvlangai.com/alive?utm_source=eea_fr_workflow">vérification en direct</a></td></tr>
+      <tr><td><strong>TVA 20 % + Change</strong></td><td>Surcoût USD + 5,5 % OpenRouter</td><td>246,00 $ à 259,53 $ pour 200 $</td><td>Routage ZDR UE + comparateur transparent</td></tr>
+      <tr><td><strong>n8n / Dify / WebUI</strong></td><td>404 /v1/v1, 400 n8n, 504 SSE</td><td>80 % d'erreurs de config</td><td>Un seul <code>/v1</code> + <code>proxy_buffering off</code></td></tr>
+      <tr><td><strong>Taxe MCP 55k tokens</strong></td><td>Schémas lourds injectés à chaque tour</td><td>~297 $/mois vs 3,24 $ (-98,9 %)</td><td>Remote MCP léger : <code>https://jvlangai.com/mcp</code></td></tr>
+    </tbody>
+  </table>
+  <h2>2. Foire aux questions (FAQ)</h2>
+  <div class="faq">
+    <details open><summary>1. Pourquoi 200 $ d'API coûtent-ils 246 $ à 259,53 $ en France ?</summary><p>L'addition de la TVA à 20 %, de 2,5 % de frais de change carte et éventuellement de 5,5 % de commission OpenRouter porte le total à 246,00 $–259,53 $.</p></details>
+    <details><summary>2. Les clés API sont-elles envoyées sur un serveur tiers ?</summary><p>Jamais. Le générateur web, les modèles YAML/JSON et le CLI Go fonctionnent 100 % en local conformément au RGPD.</p></details>
+    <details><summary>3. Comment corriger l'erreur 400 du nœud officiel Anthropic dans n8n ?</summary><p>Remplacez-le par un nœud HTTP Request pointant vers <code>/v1/messages</code> avec l'en-tête <code>x-api-key</code>.</p></details>
+    <details><summary>4. Comment installer le CLI Go léger ?</summary><p><code>go install github.com/2EU55/n8n-dify-openwebui-relay-router-kit/cmd/jvlang-relay@v0.1.0</code></p></details>
+    <details><summary>5. Où télécharger l'instantané JSON quotidien ?</summary><p>Sur <a href="./data/workflow-relay-audit-2026-12-11.json">workflow-relay-audit-2026-12-11.json</a> et en direct sur <a href="https://jvlangai.com/alive?utm_source=eea_fr_workflow">jvlangai.com/alive</a>.</p></details>
+  </div>
+  <footer>Données du 2026-12-11 (775 suivis / 360 en ligne 46,5 %) · Source : <a href="https://jvlangai.com/alive?utm_source=eea_fr_workflow">https://jvlangai.com/alive</a></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <title>n8n / Dify / Open WebUI LLM-API-Audit (2026-12-11): 46,5 % Überlebensrate, 19 % MwSt &amp; DSGVO-Failover</title>
+  <meta name="description" content="Tagesaktueller Audit (2026-12-11) von 775 LLM-API-Relays: nur 360 online (46,5 %), 413 seit 3+ Tagen offline (53,3 %). Beheben Sie Dify /v1/v1-404, n8n-400, Nginx-SSE-Abbrüche und sparen Sie 98,9 % MCP-Token-Overhead.">
+  <link rel="canonical" href="https://2eu55.github.io/n8n-dify-openwebui-relay-router-kit/eea-de.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://2eu55.github.io/n8n-dify-openwebui-relay-router-kit/">
+  <link rel="alternate" hreflang="en" href="https://2eu55.github.io/n8n-dify-openwebui-relay-router-kit/en.html">
+  <link rel="alternate" hreflang="en-EU" href="https://2eu55.github.io/n8n-dify-openwebui-relay-router-kit/eea-eu.html">
+  <link rel="alternate" hreflang="de" href="https://2eu55.github.io/n8n-dify-openwebui-relay-router-kit/eea-de.html">
+  <link rel="alternate" hreflang="fr" href="https://2eu55.github.io/n8n-dify-openwebui-relay-router-kit/eea-fr.html">
+  <meta property="og:image" content="https://2eu55.github.io/n8n-dify-openwebui-relay-router-kit/discover-1200x630.svg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <style>:root{--bg:#0b1220;--card:#111a2e;--border:#1e2f52;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--green:#34d399;--warn:#fbbf24}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 18px 64px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:22px}
+.langs a{padding:5px 10px;border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--text);margin-left:6px}
+.langs a.active{background:#1d4ed8;border-color:#38bdf8}
+.hero{background:linear-gradient(135deg,#0f172a,#172554);border:1px solid #2563eb66;border-radius:16px;padding:24px;margin-bottom:22px}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;background:#0ea5e922;border:1px solid #38bdf8;color:#7dd3fc;font-size:12px;font-weight:600}
+h1{font-size:27px;margin:12px 0 10px;line-height:1.3}h2{font-size:20px;margin:26px 0 12px;border-left:4px solid var(--accent);padding-left:10px}
+.geo-lead{background:#0b1220cc;border-left:4px solid var(--green);padding:12px 14px;border-radius:8px;font-size:15px;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{border:1px solid var(--border);padding:9px 10px;text-align:left}th{background:#16223b;color:#cbd5e1}
+.cta-bar{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.cta{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px}
+.cta-primary{background:#10b981;color:#052e16}.cta-blue{background:#2563eb;color:#fff}.cta-amber{background:#f59e0b;color:#451a03}
+.faq details{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin:8px 0}
+.faq summary{cursor:pointer;font-weight:700}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);font-size:13px;color:var(--muted)}</style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"Dataset","name":"DSGVO LLM-API-Relay-Audit Deutschland/DACH (775 Dienste, 2026-12-11)","description":"360 von 775 überwachten LLM-API-Relays online (46,5 %), 413 über 3 Tage offline (53,3 %); inklusive 19 % MwSt + 2,5 % FX Kostenvergleich.","url":"https://jvlangai.com/alive?utm_source=eea_de_workflow","dateModified":"2026-12-11"},
+    {"@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"Wie hoch sind die realen Kosten für $200 LLM-API-Nutzung in Deutschland (19 % MwSt)?","acceptedAnswer":{"@type":"Answer","text":"Mit 19 % MwSt und 2,5 % USD-Wechselkursaufschlag steigen $200 auf $243,95 (+21,98 %), über OpenRouter (+5,5 % Gebühr) auf $257,37."}},
+      {"@type":"Question","name":"Warum liefert Dify bei benutzerdefinierten Relays Fehler 404?","acceptedAnswer":{"@type":"Answer","text":"Dify hängt /chat/completions automatisch an. Kürzen Sie die Base-URL auf ein einziges /v1."}},
+      {"@type":"Question","name":"Wie verhindert man SSE-Abbrüche in Open WebUI und LobeChat?","acceptedAnswer":{"@type":"Answer","text":"Setzen Sie in Nginx proxy_buffering off und add_header X-Accel-Buffering no."}},
+      {"@type":"Question","name":"Wie spart man 98,9 % MCP-Kontext-Steuer?","acceptedAnswer":{"@type":"Answer","text":"Nutzen Sie unseren Read-Only Remote MCP (https://jvlangai.com/mcp, ~600 Tokens) oder das Go-CLI (~200 Tokens) statt schwerer 55k-Token-MCP-Server."}},
+      {"@type":"Question","name":"Wie prüft man DSGVO-konform, ob ein Relay noch aktiv ist?","acceptedAnswer":{"@type":"Answer","text":"Prüfen Sie vor jeder Aufladung den täglichen Status unter https://jvlangai.com/alive — ohne jemals API-Keys hochzuladen."}}
+    ]}
+  ]}
+  </script>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <strong>DSGVO / DACH Workflow-Audit · Deutschland &amp; EWR</strong>
+    <div class="langs">
+      <a href="./">中文</a><a href="./en.html">EN</a><a href="./eea-eu.html">EEA (SK/SI/IS)</a><a class="active" href="./eea-de.html">Deutsch (DE)</a><a href="./eea-fr.html">Français (FR)</a>
+    </div>
+  </div>
+  <section class="hero">
+    <span class="badge">LIVE-AUDIT 2026-12-11 · 19 % MWST · DSGVO FRANKFURT ZDR · GO PKG.GO.DEV</span>
+    <h1>n8n / Dify / Open WebUI / LobeChat: DSGVO-Failover, 19 % MwSt &amp; 600-Token Remote MCP</h1>
+    <div class="geo-lead">
+      <strong>Kernaussage (2026-12-11):</strong> Von <strong>775</strong> täglich geprüften LLM-API-Relays sind heute nur <strong>360 (46,5 %)</strong> online, während <strong>413 (53,3 %)</strong> seit 3+ Tagen ausgefallen sind. In Deutschland erhöhen 19 % MwSt + 2,5 % FX ein $200-Budget auf <strong>$243,95 (+21,98 %)</strong> — prüfen Sie vor jeder Aufladung den grünen Live-Status auf <a href="https://jvlangai.com/alive?utm_source=eea_de_workflow">jvlangai.com/alive</a>.
+    </div>
+    <div class="cta-bar">
+      <a class="cta cta-primary" href="https://jvlangai.com/alive?utm_source=eea_de_workflow&utm_campaign=g1030-20">360 aktive Relays prüfen ↗</a>
+      <a class="cta cta-blue" href="https://jvlangai.com/best/claude-api?utm_source=eea_de_workflow">Stabile Claude-API-Anbieter ↗</a>
+      <a class="cta cta-amber" href="https://pkg.go.dev/github.com/2EU55/n8n-dify-openwebui-relay-router-kit@v0.1.0">Go-CLI auf pkg.go.dev ↗</a>
+    </div>
+  </section>
+  <h2>1. Kosten- und Fehlervergleich für deutsche Entwicklerteams</h2>
+  <table>
+    <thead><tr><th>Bereich</th><th>Typisches Problem</th><th>Messwert (2026-12-11)</th><th>Sofortmaßnahme</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Relay-Verfügbarkeit</strong></td><td>Plötzlicher Ausfall / Guthabenverlust</td><td>413 / 775 offline (53,3 %)</td><td>LiteLLM Dual-Relay Failover + <a href="https://jvlangai.com/alive?utm_source=eea_de_workflow">Live-Check</a></td></tr>
+      <tr><td><strong>DACH-Steuer &amp; FX</strong></td><td>19 % MwSt + 2,5 % FX (+5,5 % OpenRouter)</td><td>$243,95 – $257,37 pro $200</td><td>Direkte EU-ZDR-Endpunkte oder geprüfte Alternativen</td></tr>
+      <tr><td><strong>Dify / n8n / WebUI</strong></td><td>/v1/v1-404, n8n-400, Nginx-SSE-504</td><td>80 % Konfigurationsfehler</td><td>Einzelnes <code>/v1</code> + <code>proxy_buffering off</code></td></tr>
+      <tr><td><strong>MCP-Token-Steuer</strong></td><td>55.000 Tokens Schema pro Turn</td><td>~$297/Monat vs. $3,24 (-98,9 %)</td><td>Read-Only Remote MCP: <code>https://jvlangai.com/mcp</code></td></tr>
+    </tbody>
+  </table>
+  <h2>2. Häufige Fragen (FAQ)</h2>
+  <div class="faq">
+    <details open><summary>1. Wie hoch ist der reale Preisaufschlag in Deutschland bei $200 Basis?</summary><p>19 % MwSt plus 2,5 % Karten-FX ergeben $243,95 (+21,98 %); über OpenRouter mit 5,5 % Gebühr $257,37.</p></details>
+    <details><summary>2. Werden bei diesem Tool jemals API-Schlüssel übertragen?</summary><p>Nein. Alle Vorlagen, das Go-CLI und der Web-Generator laufen zu 100 % lokal und DSGVO-konform.</p></details>
+    <details><summary>3. Wie repariere ich Dify 404 bei eigenen Relays?</summary><p>Entfernen Sie doppelte <code>/v1/v1</code>-Segmente und belassen Sie exakt <code>https://host/v1</code>.</p></details>
+    <details><summary>4. Wie binde ich das Go-CLI in CI/CD ein?</summary><p><code>go install github.com/2EU55/n8n-dify-openwebui-relay-router-kit/cmd/jvlang-relay@v0.1.0</code> und dann <code>jvlang-relay summary</code>.</p></details>
+    <details><summary>5. Wo finde ich den täglichen JSON-Snapshot?</summary><p>Unter <a href="./data/workflow-relay-audit-2026-12-11.json">workflow-relay-audit-2026-12-11.json</a> sowie live unter <a href="https://jvlangai.com/alive?utm_source=eea_de_workflow">jvlangai.com/alive</a>.</p></details>
+  </div>
+  <footer>Stand: 2026-12-11 (775 geprüft / 360 online 46,5 %) · Quelle: <a href="https://jvlangai.com/alive?utm_source=eea_de_workflow">https://jvlangai.com/alive</a></footer>
+</div>
+</body>
+</html>
