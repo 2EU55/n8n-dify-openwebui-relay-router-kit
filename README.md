@@ -67,3 +67,6 @@ node scripts/workflow-relay-audit.mjs mcp-tax 60 3.0
 - **n8n / Dify / Open WebUI / LobeChat 404 & 429 LiteLLM Failover Configurator**: https://jvlangai.com/tools/workflow-relay-config?utm_source=github&utm_campaign=g1030-18
 - **30s Anti-Downgrade Blind Model Detector**: https://jvlangai.com/tools/fake-model-detector-prompts?utm_source=github&utm_campaign=g1030-18
 - **Live 356/776 LLM Relay Uptime & New Flagships (GPT-6.3 Astra / Gemini 4 / Claude 5.5)**: https://jvlangai.com/alive?utm_source=github&utm_campaign=g1030-18
+
+<!-- jvlang-wave55-context-cache -->
+> **2026-12-12 Live Tool**: Test whether a 0.5x discount relay costs **2.08x more** by turn 25 due to stripped Prompt Cache reads — zero-upload local [Context Cache Simulator](https://jvlangai.com/tools/context-cache-simulator?utm_source=github&utm_medium=oss_readme&utm_campaign=g1030-19) · [354-Relay Live Green Board](https://jvlangai.com/alive?utm_source=github&utm_medium=oss_readme&utm_campaign=g1030-19) · [GPT-6.3 Astra / Gemini 4 Benchmark](https://2eu55.github.io/ai-api-relay-monitor/eu-coding-agent-context-cache-tax-gpt63-claude55-gemini4-vat-2026-12-12.html)
