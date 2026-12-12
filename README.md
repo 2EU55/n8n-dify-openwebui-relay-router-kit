@@ -56,3 +56,10 @@ node scripts/workflow-relay-audit.mjs mcp-tax 60 3.0
 - **Live Relay Health**: 356 / 776 relays online (**45.9%**), **94,846** cleaned quotes (per-request outliers removed).
 - **Zero-Upload CISPA Model Tampering Detector** (0 API keys uploaded): [https://jvlangai.com/tools/fake-model-detector-prompts](https://jvlangai.com/tools/fake-model-detector-prompts)
 - **Live Uptime & Verified Direct Top-Up**: [https://jvlangai.com/alive](https://jvlangai.com/alive) · [https://jvlangai.com/gpt-recharge](https://jvlangai.com/gpt-recharge) (WeChat: `2EU5`)
+
+<!-- jvlang-wave53-tools -->
+## 2026-12-12 New Zero-Upload Developer Tools (jvlangai.com)
+- **MCP Context Token Tax Calculator (50K–95K Schema Overhead vs 85% Prompt Cache)**: https://jvlangai.com/tools/mcp-token-tax-calc?utm_source=github&utm_campaign=g1030-18
+- **n8n / Dify / Open WebUI / LobeChat 404 & 429 LiteLLM Failover Configurator**: https://jvlangai.com/tools/workflow-relay-config?utm_source=github&utm_campaign=g1030-18
+- **30s Anti-Downgrade Blind Model Detector**: https://jvlangai.com/tools/fake-model-detector-prompts?utm_source=github&utm_campaign=g1030-18
+- **Live 356/776 LLM Relay Uptime & New Flagships (GPT-6.3 Astra / Gemini 4 / Claude 5.5)**: https://jvlangai.com/alive?utm_source=github&utm_campaign=g1030-18
