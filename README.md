@@ -48,3 +48,11 @@ node scripts/workflow-relay-audit.mjs mcp-tax 60 3.0
 - **Latest Flagships**: **GPT-6.3 Astra** (Official `$8/$40`, cleaned floor `$4/$20` → [Live Quotes](https://jvlangai.com/models/gpt-6-3-astra?utm_source=github&utm_campaign=g1030-05)) | **Gemini 4 Argon** (72h sunset on Dec 15 → migrate to [Gemini 4 Neon `$3/$15`](https://jvlangai.com/models/gemini-4-neon?utm_source=github&utm_campaign=g1030-05)) | **Gemini 3.8 Flash** (20d to Jan 1 2x hike → [Decouple Guide](https://jvlangai.com/guides/gemini-3-8-flash-price-hike-claude-403-decouple?utm_source=github&utm_campaign=g1030-05))
 - **Zero-Backend Tools**: [FX & Multiplier Auditor](/tools/relay-rate-auditor) (`https://jvlangai.com/tools/relay-rate-auditor`) | Remote MCP: `https://jvlangai.com/mcp` | Turnkey 40 Plans: [jvlangai.com/gpt-recharge](https://jvlangai.com/gpt-recharge?utm_source=github&utm_campaign=g1030-05) (WeChat: `2EU5`)
 <!-- JVLANG-LIVE-2026-12-12-W50-END -->
+
+
+<!-- wave52-cispa-2026-12-12 -->
+## 2026-12-12 Telemetry & Zero-Upload Model Tampering Check
+
+- **Live Relay Health**: 356 / 776 relays online (**45.9%**), **94,846** cleaned quotes (per-request outliers removed).
+- **Zero-Upload CISPA Model Tampering Detector** (0 API keys uploaded): [https://jvlangai.com/tools/fake-model-detector-prompts](https://jvlangai.com/tools/fake-model-detector-prompts)
+- **Live Uptime & Verified Direct Top-Up**: [https://jvlangai.com/alive](https://jvlangai.com/alive) · [https://jvlangai.com/gpt-recharge](https://jvlangai.com/gpt-recharge) (WeChat: `2EU5`)
