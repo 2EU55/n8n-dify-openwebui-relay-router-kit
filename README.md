@@ -1,78 +1,69 @@
-<!-- jvlang-wave58-2026-12-12 -->
-> **[2026-12-12 实时同步 · 356/776 活站 (45.9%)]** 刚升级零上传工具：[配置生成器 (Claude Code 解耦 + Codex `wire_api="responses"`)](https://jvlangai.com/tools/config-generator?utm_source=github_readme&utm_campaign=tutorial-share) · [缓存 ROI 验算](https://jvlangai.com/tools/cache-roi-calc?utm_source=github_readme&utm_campaign=tutorial-share) · [倍率真相审计](https://jvlangai.com/tools/relay-rate-auditor?utm_source=github_readme&utm_campaign=tutorial-share) · [GPT-6.2 vs Gemini 4 指南](https://jvlangai.com/guides/gpt-6-2-vs-gemini-4-api-price-comparison?utm_source=github_readme&utm_campaign=tutorial-share) · **不想折腾 API Key / 担心卡网黑卡封号？直达 40 款独享成品号/不上号直充比价 [jvlangai.com/gpt-recharge](https://jvlangai.com/gpt-recharge?utm_source=github_readme&utm_campaign=tutorial-share)（客服微信 `2EU5`）**
+# n8n / Dify / Open WebUI / LobeChat LLM Relay Router Kit
 
-<!-- wave57-2026-12-12 -->
-> **2026-12-12 12:20 Live Audit (356/776 Relays Online · 94,846 Clean Quotes)**: Zero-upload [Workflow Config (Coze/Dify/n8n)](https://jvlangai.com/tools/workflow-relay-config?utm_source=github&utm_medium=readme&utm_campaign=g1030-18) · [MCP Token Tax Calc](https://jvlangai.com/tools/mcp-token-tax-calc?utm_source=github&utm_medium=readme&utm_campaign=g1030-18) · [Claude Opus 5.5](https://jvlangai.com/models/claude-opus-5-5?utm_source=github&utm_medium=readme&utm_campaign=g1030-18) · [GPT-6.3 Astra](https://jvlangai.com/models/gpt-6-3-astra?utm_source=github&utm_medium=readme&utm_campaign=g1030-18) · [Live Uptime /alive](https://jvlangai.com/alive?utm_source=github&utm_medium=readme&utm_campaign=g1030-18)
+解决 **n8n 调用模型报 404（Base URL 多拼 `/v1/v1`）**、**Dify OpenAI 兼容节点 404**、**Open WebUI / LobeChat SSE 流式断流与 504 超时** 的零上传排错工具与配置模板。所有命令均在本地运行，不上传 API Key、账单或个人凭据。
 
-# n8n / Dify / Open WebUI / LobeChat LLM Relay Router Kit & Go CLI
+- **在线工作流配置与 404 排错器**：[jvlangai.com/tools/workflow-relay-config](https://jvlangai.com/tools/workflow-relay-config?utm_source=github&utm_medium=readme&utm_campaign=g1030-18)
+- **充值前核实官网与报价监测状态**：[jvlangai.com/alive](https://jvlangai.com/alive?utm_source=github&utm_medium=readme&utm_campaign=g1030-18)
+- **余额换算（实付 vs 到账）**：[jvlangai.com/guides/api-cost#calculator](https://jvlangai.com/guides/api-cost?utm_source=github&utm_medium=readme&utm_campaign=g1030-18#calculator)
+- **计费倍率与币种核对**：[jvlangai.com/tools/relay-rate-auditor](https://jvlangai.com/tools/relay-rate-auditor?utm_source=github&utm_medium=readme&utm_campaign=g1030-18)
 
-<!-- JVLANG_W54_SYNC -->
-> **2026-12-12 Live Telemetry (776 Relays · 356 Online 45.9%)**: [GPT-6.3 Astra ($8/$40) Live Quotes](https://jvlangai.com/models/gpt-6-3-astra?utm_source=github_readme&utm_campaign=g1030-14) · [Gemini 4 Argon 12/15 Sunset Alternatives](https://jvlangai.com/models/gemini-4-neon?utm_source=github_readme&utm_campaign=g1030-14) · [26.9KB Zero-Upload Anti-Nerf Detector](https://jvlangai.com/tools/fake-model-detector-prompts?utm_source=github_readme&utm_campaign=g1030-14) · [776-Relay Green-Light Board (/alive)](https://jvlangai.com/alive?utm_source=github_readme&utm_campaign=g1030-14)
-<!-- /JVLANG_W54_SYNC -->
+## 1. 高频报错速查：n8n / Dify / Open WebUI `/v1/v1` 404 对照表
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/2EU55/n8n-dify-openwebui-relay-router-kit.svg)](https://pkg.go.dev/github.com/2EU55/n8n-dify-openwebui-relay-router-kit)
-[![Live Uptime Radar](https://img.shields.io/badge/Live%20Relays-360%20%2F%20775%20(46.5%25)-10b981)](https://jvlangai.com/alive?utm_source=github_workflow_kit)
-[![Remote MCP](https://img.shields.io/badge/Remote%20MCP-~600%20tokens-38bdf8)](https://jvlangai.com/mcp)
+在 n8n、Dify、Open WebUI 等工具里配置自定义中转站时，最常见的 404/400 来自**客户端自动拼接 `/v1` 或接口路径**导致重复拼接：
 
-> **Live Audit (2026-12-11)**: Out of **775** monitored third-party LLM API relays, only **360 (46.5%)** are online today and **413 (53.3%)** have been offline for 3+ consecutive days. Before topping up any custom relay in n8n, Dify, Open WebUI, or LobeChat, verify today's green status at **[https://jvlangai.com/alive](https://jvlangai.com/alive?utm_source=github_workflow_kit)**.
+| 平台 / 节点 | 常见错误写法 | 实际发出的错误请求 | 正确配置（不含密钥） |
+| :--- | :--- | :--- | :--- |
+| **n8n OpenAI Credentials** | `https://relay.example.com/v1/chat/completions` 或 `.../v1/v1` | `.../v1/v1/chat/completions` (404) | Base URL 仅保留单层 `https://relay.example.com/v1` |
+| **n8n HTTP Request（OpenAI 兼容）** | 仅填 `https://relay.example.com/v1` | 缺端点路径 (404) | 填完整端点 `https://relay.example.com/v1/chat/completions` |
+| **n8n HTTP Request（Claude 协议）** | 使用官方节点硬编码 Host | Host 不匹配 (400/404) | 改用 HTTP Request 节点指向 `https://relay.example.com/v1/messages` + `x-api-key` |
+| **n8n / Codex Responses API** | Base URL 手动拼了 `/v1/responses` | `.../v1/responses/responses` (404) | Base URL 保持 `https://relay.example.com/v1` |
+| **Dify（OpenAI-API-compatible）** | 填 `https://relay.example.com/v1/v1/` | `.../v1/v1/chat/completions` (404) | API Base 保持单层 `https://relay.example.com/v1` |
+| **Open WebUI / LobeChat（SSE 断流）** | Nginx 默认开启缓冲 | 流式输出截断 / 504 | 参考 `templates/nginx-sse-no-buffer.conf` 关闭 `proxy_buffering` |
 
-## Interactive Web Tools (100% Local · Zero Key Upload)
-- **中文主版（4 平台排错器 + MCP 税算账 + 1200×630 分享卡）**: https://2eu55.github.io/n8n-dify-openwebui-relay-router-kit/
-- **Global English Version**: https://2eu55.github.io/n8n-dify-openwebui-relay-router-kit/en.html
-- **EEA Europe Localized Audit (Slovakia 23% DPH / Slovenia 22% DDV / Iceland 24% VSK)**: https://2eu55.github.io/n8n-dify-openwebui-relay-router-kit/eea-eu.html
-- **JSON Daily Snapshot**: https://2eu55.github.io/n8n-dify-openwebui-relay-router-kit/data/workflow-relay-audit-2026-12-11.json
+> 可直接用线上零上传工具生成并校验各平台路径：[工作流配置与 404 纠偏页](https://jvlangai.com/tools/workflow-relay-config?utm_source=github&utm_medium=readme&utm_campaign=g1030-18)。
 
-## Zero-Dependency Go CLI (~200 Tokens vs 55,000-Token Heavy MCP)
+## 2. 本地零依赖 CLI（Node 18+ / Go）
+
+无需上传任何 API Key，直接在终端核对路径与实时公开监测快照：
+
 ```bash
-go install github.com/2EU55/n8n-dify-openwebui-relay-router-kit/cmd/jvlang-relay@v0.1.0
-jvlang-relay summary
-jvlang-relay fix-url dify https://relay.example.com/v1/v1/
-jvlang-relay check 128api
-```
-
-## Zero-Dependency Node 18+ Offline Audit CLI
-```bash
-node scripts/workflow-relay-audit.mjs summary
+# 1) 纠偏 n8n / Dify / Open WebUI 多拼 /v1 路径
+node scripts/workflow-relay-audit.mjs fix-url n8n-openai-node https://relay.example.com/v1/v1/
 node scripts/workflow-relay-audit.mjs fix-url n8n-claude https://relay.example.com/v1/v1/
-node scripts/workflow-relay-audit.mjs vat SK 200
-node scripts/workflow-relay-audit.mjs mcp-tax 60 3.0
+node scripts/workflow-relay-audit.mjs fix-url dify https://relay.example.com/v1/v1/
+
+# 2) 拉取公开只读 alive.json 监测汇总（失败时回退至本地快照口径）
+node scripts/workflow-relay-audit.mjs summary
 ```
 
-## Included Sanitized Templates
-- `templates/n8n-http-request-claude-relay.json` — Bypass n8n built-in node 400 / hardcoded host errors
-- `templates/dify-openai-compatible-relay.yaml` — Fix double `/v1/v1` 404 & `sk-` key mismatch
-- `templates/openwebui-lobechat-docker.env` — Docker env for Open WebUI & LobeChat
-- `templates/nginx-sse-no-buffer.conf` — Fix SSE streaming cutoff & 504 timeouts
-- `templates/litellm-workflow-failover.yaml` — Dual-relay automatic failover on 429/502/524
+Go CLI（零外部依赖）：
 
-## Live Verification & Resources
-- Live 775-Relay Uptime Radar: [https://jvlangai.com/alive](https://jvlangai.com/alive?utm_source=github_workflow_kit)
-- Zero-Install Read-Only Remote MCP (~600 tokens): `https://jvlangai.com/mcp`
-- Best Stable Claude API Relays: [https://jvlangai.com/best/claude-api](https://jvlangai.com/best/claude-api?utm_source=github_workflow_kit)
-- Official Turnkey Accounts & Direct Top-Up: [https://jvlangai.com/gpt-recharge](https://jvlangai.com/gpt-recharge?utm_source=github_workflow_kit)
+```bash
+go install github.com/2EU55/n8n-dify-openwebui-relay-router-kit/cmd/jvlang-relay@latest
+jvlang-relay fix-url dify https://relay.example.com/v1/v1/
+jvlang-relay summary
+```
 
-<!-- JVLANG-LIVE-2026-12-12-W50-START -->
-## 2026-12-12 Live Cleaned Benchmark Sync (n8n/Dify/Open WebUI 多模型 Failover（356/776 在线绿灯实时熔断）)
+## 3. 已脱敏配置模板（`templates/`）
 
-- **Live Relay Health (2026-12-12)**: **356 / 776 relays online (45.9%)** after purging **3,487** outlier quotes (95,881 verified quotes live) → Check green uptime first: **[jvlangai.com/alive](https://jvlangai.com/alive?utm_source=github&utm_medium=repo&utm_campaign=g1030-05)**
-- **Latest Flagships**: **GPT-6.3 Astra** (Official `$8/$40`, cleaned floor `$4/$20` → [Live Quotes](https://jvlangai.com/models/gpt-6-3-astra?utm_source=github&utm_campaign=g1030-05)) | **Gemini 4 Argon** (72h sunset on Dec 15 → migrate to [Gemini 4 Neon `$3/$15`](https://jvlangai.com/models/gemini-4-neon?utm_source=github&utm_campaign=g1030-05)) | **Gemini 3.8 Flash** (20d to Jan 1 2x hike → [Decouple Guide](https://jvlangai.com/guides/gemini-3-8-flash-price-hike-claude-403-decouple?utm_source=github&utm_campaign=g1030-05))
-- **Zero-Backend Tools**: [FX & Multiplier Auditor](/tools/relay-rate-auditor) (`https://jvlangai.com/tools/relay-rate-auditor`) | Remote MCP: `https://jvlangai.com/mcp` | Turnkey 40 Plans: [jvlangai.com/gpt-recharge](https://jvlangai.com/gpt-recharge?utm_source=github&utm_campaign=g1030-05) (WeChat: `2EU5`)
-<!-- JVLANG-LIVE-2026-12-12-W50-END -->
+- `templates/n8n-http-request-claude-relay.json` — n8n HTTP Request 节点接入 Claude 兼容端点
+- `templates/dify-openai-compatible-relay.yaml` — Dify OpenAI 兼容模型提供方配置（单层 `/v1`）
+- `templates/openwebui-lobechat-docker.env` — Open WebUI & LobeChat 环境变量模板
+- `templates/nginx-sse-no-buffer.conf` — 关闭 Nginx 缓冲以修复 SSE 断流与 504
+- `templates/litellm-workflow-failover.yaml` — LiteLLM 双上游 429/502/524 故障切换参考
 
+## 4. 充值与扣费前核对示例（虚拟数值演示）
 
-<!-- wave52-cispa-2026-12-12 -->
-## 2026-12-12 Telemetry & Zero-Upload Model Tampering Check
+- **账单扣减换算**：同样扣减 `5` 个余额单位，若实付 `80` 元到账 `100` 单位则折合 `4.00` 元；若实付 `100` 元到账 `160` 单位则折合 `3.125` 元。计算公式为 `本次扣减 × 充值实付 ÷ 实际到账`（到账与扣减需同口径，额外费用另计）。在线试算：[余额换算器](https://jvlangai.com/guides/api-cost?utm_source=github&utm_medium=readme&utm_campaign=g1030-18#calculator)｜[计费倍率核对](https://jvlangai.com/tools/relay-rate-auditor?utm_source=github&utm_medium=readme&utm_campaign=g1030-18)。
+- **监测快照参考（2026-12-12 公开只读 `alive.json`）**：共监测 `776` 家，其中 `356` 家稳定、`7` 家近期异常、`410` 家连续失败、`3` 家证据不足（未探测）。实时状态请以 [jvlangai.com/alive](https://jvlangai.com/alive?utm_source=github&utm_medium=readme&utm_campaign=g1030-18) 当日页面为准。
 
-- **Live Relay Health**: 356 / 776 relays online (**45.9%**), **94,846** cleaned quotes (per-request outliers removed).
-- **Zero-Upload CISPA Model Tampering Detector** (0 API keys uploaded): [https://jvlangai.com/tools/fake-model-detector-prompts](https://jvlangai.com/tools/fake-model-detector-prompts)
-- **Live Uptime & Verified Direct Top-Up**: [https://jvlangai.com/alive](https://jvlangai.com/alive) · [https://jvlangai.com/gpt-recharge](https://jvlangai.com/gpt-recharge) (WeChat: `2EU5`)
+## 5. 数据边界、隐私与商业披露
 
-<!-- jvlang-wave53-tools -->
-## 2026-12-12 New Zero-Upload Developer Tools (jvlangai.com)
-- **MCP Context Token Tax Calculator (50K–95K Schema Overhead vs 85% Prompt Cache)**: https://jvlangai.com/tools/mcp-token-tax-calc?utm_source=github&utm_campaign=g1030-18
-- **n8n / Dify / Open WebUI / LobeChat 404 & 429 LiteLLM Failover Configurator**: https://jvlangai.com/tools/workflow-relay-config?utm_source=github&utm_campaign=g1030-18
-- **30s Anti-Downgrade Blind Model Detector**: https://jvlangai.com/tools/fake-model-detector-prompts?utm_source=github&utm_campaign=g1030-18
-- **Live 356/776 LLM Relay Uptime & New Flagships (GPT-6.3 Astra / Gemini 4 / Claude 5.5)**: https://jvlangai.com/alive?utm_source=github&utm_campaign=g1030-18
+- **监测边界**：`/alive` 与 `alive.json` 展示的是公开官网可达与报价接口监测记录。**官网可达不代表 API 真实调用通过、计费一致或资金安全；单次失联也不等于跑路。** 本仓库不作安全担保或无依据排名。
+- **零上传隐私**：仓库脚本与在线工具均在本地执行，不收集 API Key、账单或个人凭据。
+- **商业披露**：主站 `jvlangai.com` 包含标注「广告 / 赞助」的付费展示位与部分服务商返佣链接，商业合作不影响自然榜排序。如需人工咨询或合作联系：微信号 `Fi1oveafs`（昵称 `2EU5`）。
+- **只读 Remote MCP**：`https://jvlangai.com/mcp`（无需本地安装，公开只读查询）。
 
-<!-- jvlang-wave55-context-cache -->
-> **2026-12-12 Live Tool**: Test whether a 0.5x discount relay costs **2.08x more** by turn 25 due to stripped Prompt Cache reads — zero-upload local [Context Cache Simulator](https://jvlangai.com/tools/context-cache-simulator?utm_source=github&utm_medium=oss_readme&utm_campaign=g1030-19) · [354-Relay Live Green Board](https://jvlangai.com/alive?utm_source=github&utm_medium=oss_readme&utm_campaign=g1030-19) · [GPT-6.3 Astra / Gemini 4 Benchmark](https://2eu55.github.io/ai-api-relay-monitor/eu-coding-agent-context-cache-tax-gpt63-claude55-gemini4-vat-2026-12-12.html)
+## License
+
+MIT
